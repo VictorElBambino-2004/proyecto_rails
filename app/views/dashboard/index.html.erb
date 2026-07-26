@@ -1,0 +1,55 @@
+<div class="row">
+  <div class="col-md-12 mb-4">
+    <div class="card border-0 shadow-sm p-4 bg-white rounded-3">
+      <h2 class="fw-bold text-dark-custom">Panel de Control (Dashboard)</h2>
+      <p class="text-muted">Bienvenido, gestiona tus vehículos publicados y el estado de tus operaciones.</p>
+    </div>
+  </div>
+
+  <div class="col-md-12">
+    <div class="card border-0 shadow-sm p-4 bg-white rounded-3">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold m-0 text-dark-custom">Mis Publicaciones</h4>
+        <%= link_to new_articulo_path, class: "btn btn-gold btn-sm rounded-pill px-3" do %>
+          <i class="bi bi-plus-circle me-1"></i> Publicar Nuevo Vehículo
+        <% end %>
+      </div>
+
+      <% if @mis_articulos.any? %>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Vehículo</th>
+                <th>Precio</th>
+                <th>Año</th>
+                <th>Estado</th>
+                <th class="text-end">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @mis_articulos.each do |articulo| %>
+                <tr>
+                  <td class="fw-semibold"><%= articulo.marca %> <%= articulo.modelo %></td>
+                  <td class="text-success fw-bold">$<%= number_with_delimiter(articulo.precio.to_i) %></td>
+                  <td><%= articulo.año %></td>
+                  <td>
+                    <span class="badge <%= articulo.vendido? ? 'bg-secondary' : 'bg-success' %>">
+                      <%= articulo.vendido? ? 'Vendido' : 'Disponible' %>
+                    </span>
+                  </td>
+                  <td class="text-end">
+                    <%= link_to "Ver", articulo_path(articulo), class: "btn btn-sm btn-outline-primary rounded-pill px-2" %>
+                    <%= link_to "Editar", edit_articulo_path(articulo), class: "btn btn-sm btn-outline-dark rounded-pill px-2" %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% else %>
+        <p class="text-muted mb-0">Aún no has publicado ningún vehículo.</p>
+      <% end %>
+    </div>
+  </div>
+</div>

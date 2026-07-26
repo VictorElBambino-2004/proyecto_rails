@@ -1,0 +1,41 @@
+<div class="container mt-4">
+  <div class="mb-4">
+    <h2 class="fw-bold">Moderación de Calificaciones y Comentarios</h2>
+  </div>
+
+  <%= render "admin/shared/nav" %>
+
+  <div class="card shadow-sm border-0 p-3 bg-white">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>Usuario</th>
+          <th>Artículo</th>
+          <th>Puntuación</th>
+          <th>Comentario</th>
+          <th class="text-end">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @calificaciones.each do |calificacion| %>
+          <tr>
+            <td><%= calificacion.id %></td>
+            <td><%= calificacion.user&.email || "N/A" %></td>
+            <td><%= calificacion.articulo&.titulo || "N/A" %></td>
+            <td>
+              <span class="text-warning fw-bold">
+                <%= "★" * calificacion.puntuacion.to_i %><%= "☆" * (5 - calificacion.puntuacion.to_i) %>
+              </span>
+              (<%= calificacion.puntuacion %>/5)
+            </td>
+            <td><%= calificacion.comentario %></td>
+            <td class="text-end">
+              <%= link_to "Eliminar", admin_calificacion_path(calificacion), data: { turbo_method: :delete, turbo_confirm: "¿Estás seguro de eliminar esta reseña?" }, class: "btn btn-sm btn-outline-danger" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

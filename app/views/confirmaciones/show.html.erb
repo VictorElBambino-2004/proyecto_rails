@@ -1,0 +1,34 @@
+<div class="row justify-content-center my-5">
+  <div class="col-md-6 col-lg-5">
+    <div class="card border-0 shadow-sm rounded-3 p-4 text-center">
+      <i class="bi bi-shield-lock display-3 text-warning mb-2"></i>
+      <h3 class="fw-bold text-dark-custom">Verifica tu WhatsApp</h3>
+      <p class="text-muted small">
+        Para activar tu cuenta, solicita tu código único enviando un mensaje directo por WhatsApp.
+      </p>
+
+      <% if current_user.telefono.present? %>
+        <% num_wa = formatear_whatsapp_py(current_user.telefono) %>
+        <% mensaje = "Hola, solicito verificar mi cuenta en el catálogo. Mi código es: #{current_user.codigo_verificacion}" %>
+        
+        <div class="my-3">
+          <%= link_to "https://wa.me/#{num_wa}?text=#{ERB::Util.url_encode(mensaje)}", 
+                      target: "_blank", 
+                      class: "btn btn-success rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2 shadow-sm" do %>
+            <i class="bi bi-whatsapp fs-5"></i> Enviar código por WhatsApp
+          <% end %>
+        </div>
+      <% end %>
+
+      <hr class="my-4 border-silver">
+
+      <%= form_with url: confirmacion_path, method: :patch, local: true do |f| %>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Ingresa el código de 6 dígitos</label>
+          <%= f.text_field :codigo, placeholder: "Ej. 123456", class: "form-control text-center fs-4 letter-spacing-2 border-silver", maxlength: 6, required: true %>
+        </div>
+        <%= f.submit "Confirmar y Activar Cuenta", class: "btn btn-dark w-100 rounded-pill py-2" %>
+      <% end %>
+    </div>
+  </div>
+</div>

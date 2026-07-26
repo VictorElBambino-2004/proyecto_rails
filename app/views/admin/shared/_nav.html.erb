@@ -1,0 +1,10 @@
+<div class="mb-4">
+  <div class="btn-group" role="group" aria-label="Navegación Admin">
+    <%= link_to "Usuarios", admin_users_path, class: "btn #{controller_name == 'users' ? 'btn-dark' : 'btn-outline-dark'} btn-sm" %>
+    <%= link_to "Artículos", admin_articulos_path, class: "btn #{controller_name == 'articulos' ? 'btn-dark' : 'btn-outline-dark'} btn-sm" %>
+    <%= link_to "Ventas", admin_ventas_path, class: "btn #{controller_name == 'ventas' ? 'btn-dark' : 'btn-outline-dark'} btn-sm" %>
+    <%= link_to "Calificaciones", admin_calificaciones_path, class: "btn #{controller_name == 'calificaciones' ? 'btn-dark' : 'btn-outline-dark'} btn-sm" %>
+  </div>
+  <%= link_to "Volver al Sitio", root_path, class: "btn btn-outline-secondary btn-sm float-end" %>
+</div>
+<hr>

@@ -1,0 +1,116 @@
+<div class="row mb-4 align-items-center">
+  <div class="col-md-6">
+    <h1 class="fw-bold text-dark-custom">Catálogo de Vehículos</h1>
+    <p class="text-muted">Encuentra o publica tu próximo vehículo con total confianza.</p>
+  </div>
+  <div class="col-md-6 text-md-end">
+    <% if controller.respond_to?(:current_user) && controller.current_user.present? %>
+      <%= link_to new_articulo_path, class: "btn btn-gold shadow-sm rounded-pill px-4" do %>
+        <i class="bi bi-plus-circle me-1"></i> Publicar Vehículo
+      <% end %>
+    <% else %>
+      <%= link_to new_user_session_path, class: "btn btn-gold shadow-sm rounded-pill px-4" do %>
+        <i class="bi bi-box-arrow-in-right me-1"></i> Iniciar Sesión para Publicar
+      <% end %>
+    <% end %>
+  </div>
+</div>
+
+<!-- Formulario de Búsqueda y Filtros -->
+<div class="card border-0 shadow-sm rounded-3 p-4 mb-4 bg-white border-silver">
+  <%= form_with url: articulos_path, method: :get, local: true, class: "row g-3" do %>
+    <div class="col-md-4">
+      <%= label_tag :query, "Buscar (Marca, Modelo, Contenido)", class: "form-label small fw-semibold" %>
+      <%= text_field_tag :query, params[:query], class: "form-control form-control-sm", placeholder: "Ej. Toyota, Corolla..." %>
+    </div>
+
+    <div class="col-md-3">
+      <%= label_tag :precio_max, "Precio Máximo ($)", class: "form-label small fw-semibold" %>
+      <%= text_field_tag :precio_max, params[:precio_max], class: "form-control form-control-sm", placeholder: "Ej. 15.000 o 15000" %>
+    </div>
+
+    <div class="col-md-3">
+      <%= label_tag :año_min, "Año Mínimo", class: "form-label small fw-semibold" %>
+      <%= text_field_tag :año_min, params[:año_min], class: "form-control form-control-sm", placeholder: "Ej. 2010" %>
+    </div>
+
+    <div class="col-md-2 d-flex align-items-end gap-2">
+      <%= submit_tag "Filtrar", class: "btn btn-dark btn-sm w-100 rounded-pill" %>
+      <%= link_to "Limpiar", articulos_path, class: "btn btn-outline-secondary btn-sm rounded-pill" %>
+    </div>
+  <% end %>
+</div>
+
+<!-- Listado de Artículos / Vehículos -->
+<div class="row row-cols-1 row-cols-md-3 g-4">
+  <% @articulos.each do |articulo| %>
+    <div class="col">
+      <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden bg-white">
+        
+        <!-- Imagen del artículo -->
+        <% if articulo.imagenes.attached? %>
+          <div style="height: 200px; background-color: #eaeaea;" class="overflow-hidden">
+            <%= image_tag articulo.imagenes.first, class: "w-100 h-100 object-fit-cover" %>
+          </div>
+        <% else %>
+          <div style="height: 200px; background-color: #eaeaea;" class="d-flex align-items-center justify-content-center text-muted">
+            <i class="bi bi-car-front fs-1"></i>
+          </div>
+        <% end %>
+
+        <div class="card-body d-flex flex-column">
+          <!-- Estado de Venta / Badge -->
+          <div class="mb-2">
+            <span class="badge <%= articulo.vendido? ? 'bg-secondary' : 'bg-success' %> small">
+              <%= articulo.vendido? ? 'VENDIDO' : 'DISPONIBLE' %>
+            </span>
+          </div>
+
+          <h5 class="card-title fw-bold text-dark-custom"><%= articulo.marca %> <%= articulo.modelo %></h5>
+          <p class="card-text text-muted small flex-grow-1"><%= truncate(articulo.contenido, length: 80) %></p>
+
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="badge badge-price fs-6 px-3 py-2">
+              $<%= number_with_delimiter(articulo.precio.to_i) %>
+            </span>
+            <span class="small text-muted"><i class="bi bi-calendar-event me-1"></i><%= articulo.año %></span>
+          </div>
+
+          <hr class="text-muted opacity-25 my-2">
+
+          <div class="d-flex justify-content-between align-items-center gap-2">
+            <!-- Vendedor seguro consultando directamente al controller -->
+            <span class="text-muted small text-truncate" style="max-width: 100px;">
+              <i class="bi bi-person me-1"></i>
+              <% if controller.respond_to?(:current_user) && controller.current_user.present? && articulo.user_id == controller.current_user.id %>
+                Tú
+              <% else %>
+                <%= articulo.user&.email&.split('@')&.first || "Anónimo" %>
+              <% end %>
+            </span>
+
+            <div class="d-flex gap-1 align-items-center">
+              <% telefono_contacto = articulo.telefono.presence || articulo.user&.telefono %>
+              <% if telefono_contacto.present? %>
+                <% mensaje_whatsapp = "Hola, estoy interesado en tu vehículo #{articulo.marca} #{articulo.modelo} publicado en AutoPremium." %>
+                <a href="https://wa.me/<%= telefono_contacto.gsub(/\D/, '') %>?text=<%= URI.encode_www_form_component(mensaje_whatsapp) %>" target="_blank" class="btn btn-success btn-sm rounded-circle" title="Contactar por WhatsApp">
+                  <i class="bi bi-whatsapp"></i>
+                </a>
+              <% end %>
+
+              <%= link_to "Ver más", articulo_path(articulo), class: "btn btn-outline-dark btn-sm rounded-pill px-3" %>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<!-- Paginación -->
+<% if respond_to?(:pagy_bootstrap_nav) && @pagy.present? %>
+  <div class="d-flex justify-content-center mt-4">
+    <%== pagy_bootstrap_nav(@pagy) %>
+  </div>
+<% end %>
