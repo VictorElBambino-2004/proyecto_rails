@@ -4,7 +4,7 @@ class ArticulosController < ApplicationController
   before_action :authorize_user!, only: [:edit, :update, :destroy, :marcar_vendido]
 
   def index
-    @articulos = Articulo.all.order(created_at: :desc)
+    @articulos = Articulo.order(created_at: :desc)
 
     if params[:query].present?
       @articulos = @articulos.where("marca ILIKE ? OR modelo ILIKE ? OR contenido ILIKE ?", "%#{params[:query]}%", "%#{params[:query]}%", "%#{params[:query]}%")
@@ -42,7 +42,6 @@ class ArticulosController < ApplicationController
   end
 
   def update
-    # Si el usuario seleccionó nuevas imágenes, las adjuntamos sin borrar las anteriores
     if params[:articulo][:imagenes].present?
       nuevas_imagenes = params[:articulo].delete(:imagenes)
       @articulo.imagenes.attach(nuevas_imagenes)

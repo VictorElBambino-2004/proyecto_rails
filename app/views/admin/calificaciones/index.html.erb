@@ -31,8 +31,7 @@
             </td>
             <td><%= calificacion.comentario %></td>
             <td class="text-end">
-              <%= link_to "Eliminar", admin_calificacion_path(calificacion), data: { turbo_method: :delete, turbo_confirm: "¿Estás seguro de eliminar esta reseña?" }, class: "btn btn-sm btn-outline-danger" %>
-            </td>
+              <%= link_to "Eliminar", [:admin, calificacion], data: { turbo_method: :delete, turbo_confirm: "¿Estás seguro de eliminar esta reseña?" }, class: "btn btn-sm btn-outline-danger" %>            </td>
           </tr>
         <% end %>
       </tbody>

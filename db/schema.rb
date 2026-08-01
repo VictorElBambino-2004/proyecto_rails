@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_07_25_130248) do
+ActiveRecord::Schema[8.1].define(version: 2026_08_01_185419) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -62,6 +62,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_25_130248) do
     t.index ["user_id"], name: "index_articulos_on_user_id"
   end
 
+  create_table "calificaciones", force: :cascade do |t|
+    t.bigint "articulo_id", null: false
+    t.text "comentario"
+    t.datetime "created_at", null: false
+    t.integer "puntuacion"
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["articulo_id"], name: "index_calificaciones_on_articulo_id"
+    t.index ["user_id"], name: "index_calificaciones_on_user_id"
+  end
+
   create_table "calificacions", force: :cascade do |t|
     t.bigint "articulo_id", null: false
     t.text "comentario"
@@ -93,6 +104,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_25_130248) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "articulos", "users"
+  add_foreign_key "calificaciones", "articulos"
+  add_foreign_key "calificaciones", "users"
   add_foreign_key "calificacions", "articulos"
   add_foreign_key "calificacions", "users"
 end
